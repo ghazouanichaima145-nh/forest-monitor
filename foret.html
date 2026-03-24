@@ -1,0 +1,368 @@
+<!-- FORETGUARD DASHBOARD v2 — THEME FORET -->
+<!-- Vider CSS — Coller ce code dans HTML -->
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
+#root{background:#0a1a0a;min-height:600px;border-radius:12px;overflow:hidden;}
+
+/* LOGIN */
+#pg-login{display:flex;align-items:center;justify-content:center;min-height:600px;background:linear-gradient(135deg,#0a1a0a 0%,#0d2b0d 50%,#0a1a0a 100%);}
+.lbox{background:rgba(15,35,15,0.95);border:1px solid #2d5a2d;border-radius:20px;padding:40px;width:380px;}
+.lbox-logo{text-align:center;margin-bottom:28px;}
+.lbox-icon{font-size:52px;display:block;margin-bottom:10px;}
+.lbox-title{font-size:22px;font-weight:700;color:#86efac;}
+.lbox-sub{font-size:12px;color:#4ade80;margin-top:4px;opacity:0.8;}
+.lbox-badge{display:inline-block;background:#14532d;color:#4ade80;font-size:10px;padding:3px 10px;border-radius:999px;margin-top:6px;border:1px solid #166534;}
+.lbl{font-size:11px;color:#86efac;font-weight:600;margin-bottom:5px;letter-spacing:0.5px;}
+.linput{width:100%;padding:11px 14px;background:#0a1a0a;border:1px solid #2d5a2d;border-radius:10px;color:#dcfce7;font-size:13px;outline:none;display:block;margin-bottom:14px;transition:border .2s;}
+.linput:focus{border-color:#4ade80;}
+.lbtn{width:100%;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;letter-spacing:0.5px;}
+.lbtn:hover{background:linear-gradient(135deg,#15803d,#166534);}
+#lerr{color:#f87171;font-size:11px;text-align:center;min-height:16px;margin-bottom:6px;}
+.ldiv{border-top:1px solid #1a3a1a;margin:16px 0;}
+.lhint{text-align:center;font-size:10px;color:#2d5a2d;margin-top:12px;}
+
+/* DASHBOARD */
+#pg-dash{display:none;background:#0a1a0a;padding:14px;}
+
+/* TOPBAR */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:10px 16px;background:#0d2b0d;border-radius:12px;border:1px solid #1a3a1a;}
+.topbar-left{display:flex;align-items:center;gap:10px;}
+.topbar-icon{font-size:28px;}
+.topbar-title{font-size:16px;font-weight:700;color:#86efac;}
+.topbar-sub{font-size:10px;color:#4ade80;opacity:0.8;margin-top:2px;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.pill{display:flex;align-items:center;gap:5px;background:#0a1a0a;border:1px solid #2d5a2d;border-radius:999px;padding:5px 12px;font-size:10px;}
+.user-badge{background:#14532d;border:1px solid #166534;border-radius:8px;padding:4px 12px;font-size:10px;color:#86efac;}
+.quit-btn{background:transparent;border:1px solid #3a1a1a;border-radius:8px;padding:4px 12px;font-size:10px;color:#f87171;cursor:pointer;}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.mc{background:#0d2b0d;border:1px solid #1a3a1a;border-radius:12px;padding:14px;position:relative;overflow:hidden;}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.mc-temp::before{background:linear-gradient(90deg,#f87171,#ef4444);}
+.mc-hum::before{background:linear-gradient(90deg,#38bdf8,#0ea5e9);}
+.mc-gaz::before{background:linear-gradient(90deg,#fbbf24,#f59e0b);}
+.mc-flamme::before{background:linear-gradient(90deg,#4ade80,#16a34a);}
+.mc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.mc-lbl{font-size:10px;color:#4ade80;font-weight:600;letter-spacing:0.5px;}
+.badge{font-size:9px;padding:2px 7px;border-radius:999px;font-weight:600;}
+.ok{background:#14532d;color:#4ade80;}
+.warn{background:#713f12;color:#fbbf24;}
+.danger{background:#7f1d1d;color:#f87171;}
+.mc-val{font-size:28px;font-weight:700;margin-bottom:4px;}
+.mc-sub{font-size:9px;color:#2d5a2d;}
+
+/* CHARTS */
+.charts1{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:10px;}
+.charts2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.card{background:#0d2b0d;border:1px solid #1a3a1a;border-radius:12px;padding:14px;}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.card-title{font-size:12px;font-weight:600;color:#86efac;}
+.card-sub{font-size:10px;color:#2d5a2d;}
+
+/* ALERTS */
+.alrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #1a3a1a;font-size:11px;}
+.alrow:last-child{border-bottom:none;}
+.aldot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* FOOTER */
+.dash-footer{text-align:center;margin-top:12px;font-size:10px;color:#1a3a1a;padding:6px;}
+</style>
+
+<div id="root">
+
+<!-- ===== LOGIN ===== -->
+<div id="pg-login">
+  <div class="lbox">
+    <div class="lbox-logo">
+      <span class="lbox-icon">🌲</span>
+      <div class="lbox-title">ForêtGuard IoT</div>
+      <div class="lbox-sub">Système de surveillance intelligente</div>
+      <span class="lbox-badge">🎓 ISET Jendouba — PFE 2025/2026</span>
+    </div>
+
+    <div class="lbl">ADRESSE EMAIL</div>
+    <input id="iu" class="linput" type="email" placeholder="prenom.nom@iset-jendouba.tn"/>
+
+    <div class="lbl">MOT DE PASSE</div>
+    <input id="ip" class="linput" type="password" placeholder="••••••••"/>
+
+    <div id="lerr"></div>
+    <button type="button" id="lbtn" class="lbtn">🔐 Se connecter</button>
+
+    <div class="ldiv"></div>
+    <div style="font-size:11px;color:#2d5a2d;text-align:center;">
+      Accès réservé au personnel autorisé<br>
+      <span style="color:#1a3a1a;">Institut Supérieur des Études Technologiques de Jendouba</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="pg-dash">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-icon">🌲</span>
+      <div>
+        <div class="topbar-title">ForêtGuard — Surveillance Intelligente</div>
+        <div class="topbar-sub">ESP32_Foret_01 · Jendouba, Tunisie · <span id="upd">--:--:--</span></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="pill">
+        <div id="dot" style="width:7px;height:7px;border-radius:50%;background:#4ade80;"></div>
+        <span id="stxt" style="color:#4ade80;">Système actif</span>
+      </div>
+      <div class="user-badge" id="ulbl">Admin</div>
+      <button type="button" id="lout" class="quit-btn">Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="mc mc-temp">
+      <div class="mc-header">
+        <span class="mc-lbl">🌡️ TEMPÉRATURE</span>
+        <span id="bt" class="badge ok">OK</span>
+      </div>
+      <div id="vt" class="mc-val" style="color:#f87171;">--°C</div>
+      <div class="mc-sub">Seuil critique ≥ 45°C</div>
+    </div>
+    <div class="mc mc-hum">
+      <div class="mc-header">
+        <span class="mc-lbl">💧 HUMIDITÉ</span>
+        <span id="bh" class="badge ok">OK</span>
+      </div>
+      <div id="vh" class="mc-val" style="color:#38bdf8;">--%</div>
+      <div class="mc-sub">Seuil critique ≤ 20%</div>
+    </div>
+    <div class="mc mc-gaz">
+      <div class="mc-header">
+        <span class="mc-lbl">💨 GAZ MQ-2</span>
+        <span id="bg" class="badge ok">OK</span>
+      </div>
+      <div id="vg" class="mc-val" style="color:#fbbf24;">--</div>
+      <div class="mc-sub">Seuil critique ≥ 2500</div>
+    </div>
+    <div class="mc mc-flamme">
+      <div class="mc-header">
+        <span class="mc-lbl">🔥 FLAMME</span>
+        <span id="bfl" class="badge ok">OK</span>
+      </div>
+      <div id="vfl" class="mc-val" style="font-size:16px;color:#4ade80;">Aucune</div>
+      <div class="mc-sub">Capteur infrarouge DO</div>
+    </div>
+  </div>
+
+  <div class="charts1">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📈 Évolution Température (°C)</span>
+        <span class="card-sub" id="card-upd">temps réel</span>
+      </div>
+      <div style="position:relative;height:150px;"><canvas id="ct"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">💧 Humidité (%)</span>
+      </div>
+      <div style="position:relative;height:150px;"><canvas id="ch"></canvas></div>
+    </div>
+  </div>
+
+  <div class="charts2">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">💨 Gaz MQ-2 (brut)</span>
+        <span class="card-sub">Seuil : 2500</span>
+      </div>
+      <div style="position:relative;height:130px;"><canvas id="cg"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🚨 Historique alertes</span>
+        <span id="nba" class="card-sub">0 alerte(s)</span>
+      </div>
+      <div id="alst">
+        <div class="alrow">
+          <div class="aldot" style="background:#4ade80;"></div>
+          <span style="color:#2d5a2d;min-width:42px;">--:--</span>
+          <span style="color:#86efac;">En attente de données...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-footer">ForêtGuard IoT — PFE Licence Génie Électrique — ISET Jendouba 2025/2026</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ============================================================
+//  COMPTES AUTORISÉS — Email + Mot de passe
+// ============================================================
+var USERS = {
+  'chaima.ghazouani@iset-jendouba.tn': { pass: 'foret2026',  label: 'Chaima Ghazouani', role: 'Administrateur' },
+  'admin@iset-jendouba.tn':            { pass: 'admin2026',  label: 'Administrateur',    role: 'Admin' },
+  'encadrant@iset-jendouba.tn':        { pass: 'encad2026',  label: 'Encadrant PFE',     role: 'Encadrant' },
+  'operateur@iset-jendouba.tn':        { pass: 'oper2026',   label: 'Opérateur',         role: 'Opérateur' },
+};
+
+var cT,cH,cG, HL=[],HT=[],HH=[],HG=[], MAX=20, na=0, sv=null;
+
+// ============================================================
+//  LOGIN / LOGOUT
+// ============================================================
+function login(){
+  var u = document.getElementById('iu').value.trim().toLowerCase();
+  var p = document.getElementById('ip').value.trim();
+  var err = document.getElementById('lerr');
+
+  if (!u || !p) { err.textContent = 'Veuillez remplir tous les champs'; return; }
+  if (!u.includes('@')) { err.textContent = 'Format email invalide'; return; }
+
+  var found = USERS[u];
+  if (found && found.pass === p) {
+    document.getElementById('pg-login').style.display = 'none';
+    document.getElementById('pg-dash').style.display  = 'block';
+    document.getElementById('ulbl').textContent = found.label + ' (' + found.role + ')';
+    err.textContent = '';
+    initCharts(); startSim();
+  } else {
+    err.textContent = 'Email ou mot de passe incorrect';
+    document.getElementById('ip').value = '';
+  }
+}
+
+function logout(){
+  document.getElementById('pg-dash').style.display  = 'none';
+  document.getElementById('pg-login').style.display = 'flex';
+  document.getElementById('iu').value = '';
+  document.getElementById('ip').value = '';
+  document.getElementById('lerr').textContent = '';
+  if (sv) { clearInterval(sv); sv = null; }
+}
+
+(function attach(){
+  var b  = document.getElementById('lbtn');
+  var lo = document.getElementById('lout');
+  var iu = document.getElementById('iu');
+  var ip = document.getElementById('ip');
+  if (!b) { setTimeout(attach, 200); return; }
+  b.addEventListener('click',  login);
+  lo.addEventListener('click', logout);
+  iu.addEventListener('keydown', function(e){ if(e.key==='Enter') login(); });
+  ip.addEventListener('keydown', function(e){ if(e.key==='Enter') login(); });
+})();
+
+// ============================================================
+//  GRAPHIQUES
+// ============================================================
+function initCharts(){
+  var o = {
+    responsive:true, maintainAspectRatio:false,
+    animation:{duration:400},
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ ticks:{color:'#2d5a2d',font:{size:9},maxRotation:0,maxTicksLimit:5}, grid:{color:'#1a3a1a'} },
+      y:{ ticks:{color:'#2d5a2d',font:{size:9}}, grid:{color:'#1a3a1a'} }
+    }
+  };
+  cT=new Chart(document.getElementById('ct'),{type:'line',data:{labels:[],datasets:[{data:[],borderColor:'#f87171',borderWidth:2,pointRadius:3,pointBackgroundColor:'#f87171',fill:true,backgroundColor:'rgba(248,113,113,0.08)',tension:0.4}]},options:JSON.parse(JSON.stringify(o))});
+  cH=new Chart(document.getElementById('ch'),{type:'line',data:{labels:[],datasets:[{data:[],borderColor:'#38bdf8',borderWidth:2,pointRadius:3,pointBackgroundColor:'#38bdf8',fill:true,backgroundColor:'rgba(56,189,248,0.08)',tension:0.4}]},options:JSON.parse(JSON.stringify(o))});
+  cG=new Chart(document.getElementById('cg'),{type:'bar',data:{labels:[],datasets:[{data:[],borderColor:'#fbbf24',backgroundColor:'rgba(251,191,36,0.4)',borderWidth:1}]},options:JSON.parse(JSON.stringify(o))});
+}
+
+// ============================================================
+//  MISE À JOUR
+// ============================================================
+function setB(id, danger, warn){
+  var e = document.getElementById(id);
+  if (danger)    { e.className='badge danger'; e.textContent='ALERTE'; }
+  else if (warn) { e.className='badge warn';   e.textContent='ATTENTION'; }
+  else           { e.className='badge ok';     e.textContent='OK'; }
+}
+
+function addA(msg, color){
+  na++;
+  document.getElementById('nba').textContent = na + ' alerte(s)';
+  var now = new Date();
+  var t   = now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  var l   = document.getElementById('alst');
+  var r   = document.createElement('div');
+  r.className = 'alrow';
+  r.innerHTML = '<div class="aldot" style="background:'+color+';"></div>'
+    +'<span style="color:#2d5a2d;min-width:42px;">'+t+'</span>'
+    +'<span style="color:#dcfce7;flex:1;">'+msg+'</span>';
+  l.insertBefore(r, l.firstChild);
+  if (l.children.length > 6) l.removeChild(l.lastChild);
+}
+
+function update(t, h, g, f){
+  var now = new Date();
+  var lbl = now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('vt').textContent  = Math.round(t)+'°C';
+  document.getElementById('vh').textContent  = Math.round(h)+'%';
+  document.getElementById('vg').textContent  = Math.round(g);
+  document.getElementById('upd').textContent = lbl;
+  document.getElementById('card-upd').textContent = lbl;
+
+  setB('bt', t>=45, t>=38);
+  setB('bh', h<=20, h<=35);
+  setB('bg', g>=2500, g>=1500);
+
+  if (t>=45)    addA('Température critique : '+Math.round(t)+'°C', '#f87171');
+  if (g>=2500)  addA('Gaz dangereux : '+Math.round(g), '#f87171');
+  if (h<=20)    addA('Humidité faible : '+Math.round(h)+'%', '#fbbf24');
+
+  var vf  = document.getElementById('vfl');
+  var bfl = document.getElementById('bfl');
+  var dot = document.getElementById('dot');
+  var stx = document.getElementById('stxt');
+
+  if (f==1) {
+    vf.textContent='🔥 FLAMME !'; vf.style.color='#f87171';
+    bfl.className='badge danger'; bfl.textContent='ALERTE';
+    addA('🔥 Flamme détectée !', '#f87171');
+    dot.style.background='#ef4444';
+    stx.style.color='#f87171'; stx.textContent='⚠️ ALERTE ACTIVE';
+  } else {
+    vf.textContent='✅ Aucune'; vf.style.color='#4ade80';
+    bfl.className='badge ok'; bfl.textContent='OK';
+    dot.style.background='#4ade80';
+    stx.style.color='#4ade80'; stx.textContent='Système actif';
+  }
+
+  HL.push(lbl); HT.push(Math.round(t*10)/10); HH.push(Math.round(h*10)/10); HG.push(Math.round(g));
+  if (HL.length>MAX){ HL.shift(); HT.shift(); HH.shift(); HG.shift(); }
+  [[cT,HT],[cH,HH],[cG,HG]].forEach(function(x){
+    x[0].data.labels = HL.slice();
+    x[0].data.datasets[0].data = x[1].slice();
+    x[0].update('none');
+  });
+}
+
+// ============================================================
+//  THINGSBOARD
+// ============================================================
+self.onDataUpdated = function(){
+  try {
+    var d = self.ctx.data;
+    update(d[0].data.slice(-1)[0][1], d[1].data.slice(-1)[0][1],
+           d[2].data.slice(-1)[0][1], d[3].data.slice(-1)[0][1]);
+    if (sv){ clearInterval(sv); sv=null; }
+  } catch(e){}
+};
+
+// ============================================================
+//  SIMULATION
+// ============================================================
+function startSim(){
+  sv = setInterval(function(){
+    try{ if(self.ctx&&self.ctx.data&&self.ctx.data[0]&&self.ctx.data[0].data.length>0){clearInterval(sv);sv=null;return;} }catch(e){}
+    update(28+Math.random()*14, 40+Math.random()*25, 500+Math.random()*1200, Math.random()>0.98?1:0);
+  }, 3000);
+}
+</script>
